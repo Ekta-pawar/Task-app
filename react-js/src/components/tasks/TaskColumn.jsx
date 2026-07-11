@@ -3,10 +3,8 @@ import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const meta = {
-  todo: { label: "To do", accent: "bg-muted-foreground" },
-  "in-progress": { label: "In progress", accent: "bg-gradient-primary" },
-  review: { label: "In review", accent: "bg-gradient-accent" },
-  done: { label: "Done", accent: "bg-gradient-success" },
+  pending: { label: "Pending", accent: "bg-muted-foreground" },
+  completed: { label: "Completed", accent: "bg-gradient-success" },
 };
 
 export function TaskColumn({ status, tasks, onAddClick }) {

@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function StatCard({ label, value, delta, icon: Icon, gradient, index = 0 }) {
+  const hasDelta = typeof delta === "number";
   const positive = delta >= 0;
   return (
     <motion.div
@@ -17,11 +18,13 @@ export function StatCard({ label, value, delta, icon: Icon, gradient, index = 0 
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
           <p className="mt-3 text-3xl font-black tracking-tight">{value}</p>
-          <div className={cn("mt-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold",
-            positive ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive")}>
-            {positive ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-            {Math.abs(delta)}% vs last week
-          </div>
+          {hasDelta && (
+            <div className={cn("mt-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold",
+              positive ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive")}>
+              {positive ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+              {Math.abs(delta)}% vs last week
+            </div>
+          )}
         </div>
         <div className={cn("grid h-11 w-11 place-items-center rounded-xl text-primary-foreground shadow-glow", gradient)}>
           <Icon className="h-5 w-5" />

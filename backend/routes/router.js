@@ -1,6 +1,6 @@
 import Router from "express";
 const router = Router();
-
+import { getDashbordStats } from "../Controllers/dashboard.controller.js"
 import { register, login, logOut } from "../Controllers/user.controller.js";
 import {
     TaskAdd,
@@ -14,6 +14,7 @@ import { protect } from "../Middelawere/user.middelwere.js";
 router.post("/register", register);
 router.post("/login", login);
 router.post("/logOut", logOut);
+router.get("/dashboard", protect, getDashbordStats);
 
 router.post("/TaskAdd", protect, TaskAdd);
 router.get("/TaskGet", protect, TaskGetAll);

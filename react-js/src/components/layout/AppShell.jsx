@@ -1,10 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { motion } from "motion/react";
+import { useAuth } from "@/lib/auth";
 
 export function AppShell({ children, title, subtitle }) {
   const [open, setOpen] = useState(false);
+  const { user, ready } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (ready && !user) navigate({ to: "/login" });
+  }, [ready, user, navigate]);
+
+  if (!ready || !user) return null;
+
   return (
     <div className="flex min-h-screen w-full text-foreground">
       <Sidebar mobileOpen={open} onClose={() => setOpen(false)} />

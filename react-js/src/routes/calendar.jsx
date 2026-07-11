@@ -27,7 +27,8 @@ function CalendarPage() {
 
   const tasksByDay = {};
   tasks.forEach((t) => {
-    const d = new Date(t.dueDate);
+    if (!t.date) return;
+    const d = new Date(t.date);
     if (d.getMonth() === month && d.getFullYear() === year) {
       const day = d.getDate();
       tasksByDay[day] = tasksByDay[day] || [];
@@ -79,7 +80,7 @@ function CalendarPage() {
                         {dayTasks.slice(0, 2).map((t) => (
                           <div key={t.id} className={cn(
                             "truncate rounded-md px-1.5 py-0.5 text-[10px] font-semibold",
-                            t.priority === "high" ? "bg-accent/25 text-accent" : t.priority === "medium" ? "bg-warning/20 text-warning" : "bg-primary/20 text-primary"
+                            t.status === "completed" ? "bg-success/20 text-success" : "bg-primary/20 text-primary"
                           )}>{t.title}</div>
                         ))}
                         {dayTasks.length > 2 && (

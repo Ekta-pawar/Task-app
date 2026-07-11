@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { authApi, getToken, setToken } from "./api";
 
 const STORAGE_KEY = "flowdesk-auth";
 
@@ -27,24 +28,41 @@ function nameFromEmail(email) {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setUser(readStoredUser());
+    const stored = readStoredUser();
+    if (stored && getToken()) setUser(stored);
+    setReady(true);
   }, []);
 
-  const login = (email, password) => {
-    void password;
+  const persist = (email) => {
     const next = { name: nameFromEmail(email), email };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setUser(next);
   };
 
+  const login = async (email, password) => {
+    const res = await authApi.login(email, password);
+    setToken(res.token);
+    persist(res.email);
+  };
+
+  const register = async (email, password) => {
+    const res = await authApi.register(email, password);
+    setToken(res.token);
+    persist(res.email);
+  };
+
   const logout = () => {
+    setToken(null);
     window.localStorage.removeItem(STORAGE_KEY);
     setUser(null);
   };
 
-  return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, ready, login, register, logout }}>{children}</AuthContext.Provider>
+  );
 }
 
 export function useAuth() {

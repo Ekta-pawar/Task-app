@@ -11,13 +11,13 @@ export const Route = createFileRoute("/board")({
   component: BoardPage,
 });
 
-const columns = ["todo", "in-progress", "review", "done"];
+const columns = ["pending", "completed"];
 
 function BoardPage() {
   const { tasks } = useTasks();
   const [query, setQuery] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [dialogStatus, setDialogStatus] = useState("todo");
+  const [dialogStatus, setDialogStatus] = useState("pending");
   const filtered = tasks.filter((t) => t.title.toLowerCase().includes(query.toLowerCase()));
 
   const openDialogFor = (status) => {
@@ -42,14 +42,14 @@ function BoardPage() {
             <Filter className="h-4 w-4" /> Filter
           </button>
           <button
-            onClick={() => openDialogFor("todo")}
+            onClick={() => openDialogFor("pending")}
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-3 py-2 text-xs font-bold text-primary-foreground shadow-glow"
           >
             <Plus className="h-4 w-4" /> Add task
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {columns.map((c) => (
             <TaskColumn key={c} status={c} tasks={filtered.filter((t) => t.status === c)} onAddClick={() => openDialogFor(c)} />
           ))}
